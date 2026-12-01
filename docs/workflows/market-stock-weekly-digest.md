@@ -1,6 +1,7 @@
 # Workflow documentation: market-stock-weekly-digest
 **Workflow file:** [.github/workflows/market-stock-weekly-digest.yml](../../.github/workflows/market-stock-weekly-digest.yml)
-**Last reviewed date:** 2026-10-06
+
+**Last reviewed date:** 2026-12-01
 
 ## Intro
 The `market-stock-weekly-digest` workflow fetches weekly performance metrics for a customized list of global stocks across US, Swedish, and Danish markets. It computes returns across multiple timeframes (1 week, 1 month, 6 months, and 1 year) and publishes a formatted digest message directly to a Telegram channel.
@@ -109,9 +110,12 @@ schedule:
 | AAPL | `AAPL` | US | False |
 | MSFT | `MSFT` | US | True |
 | AMZN | `AMZN` | US | False |
-| GOOGL | `GOOGL` | US | False |
+| GOOGL | `GOOGL` | US | True |
 | TSLA | `TSLA` | US | True |
 | NOW | `NOW` | US | True |
+| NVDA | `NVDA` | US | True |
+| MU | `MU` | US | True |
+| AMD | `AMD` | US | True |
 
 ### Output Fields
 
@@ -147,3 +151,28 @@ Both Nasdaq Stockholm and Nasdaq Copenhagen operate in the same timezone (CET/CE
 ### Why this digest runs 1 hour after the index digest
 
 The two workflows share the same Telegram channel. Staggering them by one hour prevents messages from arriving at the same time and keeps the output readable.
+
+### Workflow Execution Flow
+
+```mermaid
+%%{init: {'theme':'default'}}%%
+flowchart LR
+    accTitle: Workflow Execution Flow
+    accDescr: Visualizes the trigger sources and execution steps for the market-stock-weekly-digest workflow.
+
+    subgraph Triggers
+        A1[workflow_dispatch] --> C[send-digest Job]
+        A2[schedule: Sun 05:57 UTC] --> C
+    end
+
+    subgraph C[send-digest Job]
+        C1[Initialize Indices List] --> C2[Iterate Tickers & Rate Limit Sleep]
+        C2 --> C3{Market Type?}
+        C3 -- SE / DK --> C4[Fetch via EODHD API]
+        C3 -- US --> C5[Fetch via TwelveData API]
+        C4 --> C6[Calculate Performance Metrics]
+        C5 --> C6
+        C6 --> C7[Sort by Weekly Return Descending]
+        C7 --> C8[Format Telegram HTML Message]
+        C8 --> C9[POST to Telegram Bot API]
+    end
