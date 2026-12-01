@@ -1,6 +1,7 @@
 # Workflow documentation: market-stock-weekly-digest
 **Workflow file:** [.github/workflows/market-stock-weekly-digest.yml](../../.github/workflows/market-stock-weekly-digest.yml)
-**Last reviewed date:** 2026-10-06
+
+**Last reviewed date:** 2026-12-01
 
 ## Intro
 The `market-stock-weekly-digest` workflow fetches weekly performance metrics for a customized list of global stocks across US, Swedish, and Danish markets. It computes returns across multiple timeframes (1 week, 1 month, 6 months, and 1 year) and publishes a formatted digest message directly to a Telegram channel.
@@ -109,9 +110,12 @@ schedule:
 | AAPL | `AAPL` | US | False |
 | MSFT | `MSFT` | US | True |
 | AMZN | `AMZN` | US | False |
-| GOOGL | `GOOGL` | US | False |
+| GOOGL | `GOOGL` | US | True |
 | TSLA | `TSLA` | US | True |
 | NOW | `NOW` | US | True |
+| NVDA | `NVDA` | US | True |
+| MU | `MU` | US | True |
+| AMD | `AMD` | US | True |
 
 ### Output Fields
 
@@ -147,3 +151,35 @@ Both Nasdaq Stockholm and Nasdaq Copenhagen operate in the same timezone (CET/CE
 ### Why this digest runs 1 hour after the index digest
 
 The two workflows share the same Telegram channel. Staggering them by one hour prevents messages from arriving at the same time and keeps the output readable.
+
+### Workflow Execution Flow
+
+```mermaid
+%%{init: {'theme':'default'}}%%
+flowchart LR
+    accTitle: Workflow Execution Flow
+    accDesc: Visualizes how triggers initiate the job which fetches data for all tracked markets and sends a Telegram digest.
+
+    subgraph Triggers
+        A1["workflow_dispatch"]
+        A2["schedule (Sunday 05:57 UTC)"]
+    end
+
+    B["send-digest Job (ubuntu-latest)"]
+
+    subgraph Steps
+        C1["Iterate through $Indices"]
+        C2["Fetch US Data (TwelveData)"]
+        C3["Fetch SE/DK Data (EODHD)"]
+        C4["Sort by WeekPct Descending"]
+        C5["Send HTML Digest via Telegram API"]
+    end
+
+    A1 --> B
+    A2 --> B
+    B --> C1
+    C1 --> C2
+    C1 --> C3
+    C2 --> C4
+    C3 --> C4
+    C4 --> C5
