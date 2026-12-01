@@ -2,7 +2,7 @@
 
 **Workflow file:** [.github/workflows/market-big-move-alert.yml](../../.github/workflows/market-big-move-alert.yml)
 
-**Last reviewed date:** 2026-11-02
+**Last reviewed date:** 2026-12-01
 
 ## Intro
 
@@ -21,7 +21,7 @@ This tutorial walks a first-time user through configuring the required repositor
    - `TWELVEDATA_KEY`: Your API key from Twelve Data.
 
 2. **Inspect the Ticker List**
-   Open `.github/workflows/market-big-move-alert.yml` and review the `$Indices` array. Ensure the default tickers (AAPL, AMZN, GOOGL, MSFT, AVGO, TSLA, NOW) match the instruments you wish to monitor.
+   Open `.github/workflows/market-big-move-alert.yml` and review the `$Indices` array. Ensure the default tickers (AAPL, AMZN, GOOGL, MSFT, AVGO, TSLA, NOW, NVDA, MU, AMD) match the instruments you wish to monitor.
 
 3. **Manually Trigger the Workflow**
    - Go to the **Actions** tab in your GitHub repository.
@@ -67,11 +67,14 @@ This tutorial walks a first-time user through configuring the required repositor
 |---|---|---|---|
 | AAPL | AAPL | US | `false` |
 | AMZN | AMZN | US | `false` |
-| GOOGL | GOOGL | US | `false` |
+| GOOGL | GOOGL | US | `true` |
 | MSFT | MSFT | US | `true` |
 | AVGO | AVGO | US | `true` |
 | TSLA | TSLA | US | `true` |
 | NOW | NOW | US | `true` |
+| NVDA | NVDA | US | `true` |
+| MU | MU | US | `true` |
+| AMD | AMD | US | `true` |
 
 ### Output Fields
 | Field / Variable | Source | Description |
