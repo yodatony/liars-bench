@@ -1,7 +1,7 @@
 # Workflow documentation: Market US Hourly Update
 **Workflow file:** [.github/workflows/market-us-hourly-update.yml](../../.github/workflows/market-us-hourly-update.yml)
 
-**Last reviewed date:** 2026-11-01
+**Last reviewed date:** 2026-12-01
 
 ## Intro
 The `market-us-hourly-update` workflow fetches real-time financial quote data for US indices and tracked stock positions using the TwelveData API. It evaluates whether the US stock market is currently open in CET time, formats the percentage changes accordingly, and pushes a structured HTML-formatted summary message directly to a Telegram chat.
@@ -97,6 +97,10 @@ Because the script runs in PowerShell (`pwsh`), you can test modifications to da
 | NOW | `NOW` | US | Yes (`$true`) |
 | TSLA | `TSLA` | US | Yes (`$true`) |
 | AVGO | `AVGO` | US | Yes (`$true`) |
+| NVDA | `NVDA` | US | Yes (`$true`) |
+| GOOGL | `GOOGL` | US | Yes (`$true`) |
+| MU | `MU` | US | Yes (`$true`) |
+| AMD | `AMD` | US | Yes (`$true`) |
 
 ### Output Fields & Formatting Elements
 | Element / Field | Type | Description |
@@ -137,7 +141,7 @@ flowchart TD
     A[workflow_dispatch Trigger] --> B[Initialize Runner & PowerShell Env]
     B --> C[Calculate CET Time & US Market Hours]
     C --> D[Iterate Through Ticker List]
-    D --> E[Fetch Quote via TwelveData API]
+    D --> E[Wait 10 Seconds & Fetch Quote via TwelveData API]
     E --> F{API Error or Closed Market?}
     F -- Error --> G[Append Error Warning to Lines]
     F -- Success --> H[Format Percentage & Portfolio Badge]
