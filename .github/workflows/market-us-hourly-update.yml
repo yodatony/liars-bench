@@ -30,11 +30,8 @@ jobs:
               @{ Name = "DJUS (ETF)";       Ticker = "IYY"; Market = "US"; Own = $false }
               @{ Name = "S&P 500 (ETF)"; Ticker = "SPY";  Market = "US"; Own = $false }
               @{ Name = "MSFT";     Ticker = "MSFT"; Market = "US"; Own = $true  }
-              @{ Name = "NOW";     Ticker = "NOW"; Market = "US"; Own = $true  }
-              @{ Name = "TSLA";             Ticker = "TSLA";      Market = "US"; Own = $true }
               @{ Name = "AVGO";             Ticker = "AVGO";      Market = "US"; Own = $true }
               @{ Name = "NVDA";     Ticker = "NVDA"; Market = "US"; Own = $true  }
-              @{ Name = "GOOGL";     Ticker = "GOOGL"; Market = "US"; Own = $true  }
               @{ Name = "MU";     Ticker = "MU"; Market = "US"; Own = $true  }
               @{ Name = "AMD";     Ticker = "AMD";  Market = "US"; Own = $true  }
           )

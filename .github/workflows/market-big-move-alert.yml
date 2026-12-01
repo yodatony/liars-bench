@@ -23,15 +23,18 @@ jobs:
           $MarketClosed = $T -lt 930 -or $T -ge 1320  # US market open 15:30–22:00 CET
           $Indices = @(
               @{ Name = "AAPL";     Ticker = "AAPL";  Market = "US"; Own = $false }
+              @{ Name = "AMD";     Ticker = "AMD";  Market = "US"; Own = $true  }
               @{ Name = "AMZN";     Ticker = "AMZN";  Market = "US"; Own = $false }
-              @{ Name = "GOOGL";    Ticker = "GOOGL"; Market = "US"; Own = $true }
-              @{ Name = "MSFT";     Ticker = "MSFT";  Market = "US"; Own = $true  }
+              @{ Name = "ANT";     Ticker = "ANT";  Market = "US"; Own = $true }
               @{ Name = "AVGO";     Ticker = "AVGO";  Market = "US"; Own = $true }
-              @{ Name = "TSLA";     Ticker = "TSLA";  Market = "US"; Own = $true }
+              @{ Name = "GOOGL";    Ticker = "GOOGL"; Market = "US"; Own = $true }
+              @{ Name = "HOOD";    Ticker = "HOOD"; Market = "US"; Own = $true }
+              @{ Name = "MSFT";     Ticker = "MSFT";  Market = "US"; Own = $true  }
+              @{ Name = "MU";     Ticker = "MU";  Market = "US"; Own = $true  }
               @{ Name = "NOW";     Ticker = "NOW"; Market = "US"; Own = $true  }
               @{ Name = "NVDA";     Ticker = "NVDA"; Market = "US"; Own = $true  }
-              @{ Name = "MU";     Ticker = "MU";  Market = "US"; Own = $true  }
-              @{ Name = "AMD";     Ticker = "AMD";  Market = "US"; Own = $true  }
+              @{ Name = "SNDK";     Ticker = "SNDK"; Market = "US"; Own = $true  }
+              @{ Name = "TSLA";     Ticker = "TSLA";  Market = "US"; Own = $true }
           )
 
           $CandleDate = $null
