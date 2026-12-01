@@ -8,7 +8,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '55 2 1 * *'   # 1st of every month at 02:55 UTC
+    - cron: '55 8 1 * *'   # 1st of every month at 08:55 UTC
 
 permissions:
   contents: write
