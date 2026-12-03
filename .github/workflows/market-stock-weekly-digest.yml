@@ -41,8 +41,8 @@ jobs:
               @{ Name = "NVDA";     Ticker = "NVDA"; Market = "US"; Own = $true  }
               @{ Name = "MU";     Ticker = "MU"; Market = "US"; Own = $true  }
               @{ Name = "AMD";     Ticker = "AMD";  Market = "US"; Own = $true  }
-              @{ Name = "ANT";     Ticker = "ANT";  Market = "US"; Own = $true }
-              @{ Name = "HOOD";    Ticker = "HOOD"; Market = "US"; Own = $true }
+              @{ Name = "ANT";     Ticker = "ANT";  Market = "US"; Own = $false }
+              @{ Name = "HOOD";    Ticker = "HOOD"; Market = "US"; Own = $false }
               @{ Name = "SNDK";     Ticker = "SNDK"; Market = "US"; Own = $true  }
           )
 

@@ -25,10 +25,10 @@ jobs:
               @{ Name = "AAPL";     Ticker = "AAPL";  Market = "US"; Own = $false }
               @{ Name = "AMD";     Ticker = "AMD";  Market = "US"; Own = $true  }
               @{ Name = "AMZN";     Ticker = "AMZN";  Market = "US"; Own = $false }
-              @{ Name = "ANT";     Ticker = "ANT";  Market = "US"; Own = $true }
+              @{ Name = "ANT";     Ticker = "ANT";  Market = "US"; Own = $false }
               @{ Name = "AVGO";     Ticker = "AVGO";  Market = "US"; Own = $true }
               @{ Name = "GOOGL";    Ticker = "GOOGL"; Market = "US"; Own = $true }
-              @{ Name = "HOOD";    Ticker = "HOOD"; Market = "US"; Own = $true }
+              @{ Name = "HOOD";    Ticker = "HOOD"; Market = "US"; Own = $false }
               @{ Name = "MSFT";     Ticker = "MSFT";  Market = "US"; Own = $true  }
               @{ Name = "MU";     Ticker = "MU";  Market = "US"; Own = $true  }
               @{ Name = "NOW";     Ticker = "NOW"; Market = "US"; Own = $true  }
