@@ -34,7 +34,7 @@ jobs:
               @{ Name = "NOW";     Ticker = "NOW"; Market = "US"; Own = $true  }
               @{ Name = "NVDA";     Ticker = "NVDA"; Market = "US"; Own = $true  }
               @{ Name = "SNDK";     Ticker = "SNDK"; Market = "US"; Own = $true  }
-              @{ Name = "TSLA";     Ticker = "TSLA";  Market = "US"; Own = $true }
+              @{ Name = "TSLA";     Ticker = "TSLA";  Market = "US"; Own = $false }
           )
 
           $CandleDate = $null
