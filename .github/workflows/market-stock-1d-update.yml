@@ -42,6 +42,7 @@ jobs:
               @{ Name = "ANT";     Ticker = "ANT";  Market = "US"; Own = $false }
               @{ Name = "HOOD";    Ticker = "HOOD"; Market = "US"; Own = $false }
               @{ Name = "SNDK";     Ticker = "SNDK"; Market = "US"; Own = $true  }
+              @{ Name = "TSM";     Ticker = "TSM";  Market = "US"; Own = $false }
           )
 
           function Get-EodData([string]$Ticker) {
