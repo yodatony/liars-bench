@@ -1,7 +1,7 @@
 # Workflow documentation: doc-staleness-check
 **Workflow file:** [.github/workflows/doc-staleness-check.yml](../../.github/workflows/doc-staleness-check.yml)
 
-**Last reviewed date:** 2026-11-02
+**Last reviewed date:** 2027-01-01
 
 ## Intro
 The `doc-staleness-check` workflow automates the maintenance of workflow documentation by comparing the commit timestamps of workflow files against their corresponding documentation. When a workflow file is modified, the workflow uses the Gemini API to rewrite or update the relevant documentation file and opens or refreshes a pull request.
@@ -41,8 +41,8 @@ This tutorial walks a first-time user through running and validating the documen
 
 | Trigger Type | Schedule Expression / Details |
 |---|---|
-| Manual Trigger (`workflow_dispatch`) | Optional input `workflow_name`: Check a specific workflow file name without `.yml` (leave empty to check all). |
-| Scheduled Trigger (`schedule`) | Cron: `'55 2 1 * *'` (Runs on the 1st of every month at 02:55 UTC). |
+| Manual Trigger (`workflow_dispatch`) | Optional input `workflow_name`: Only check this workflow (file name without .yml). Leave empty to check all. |
+| Scheduled Trigger (`schedule`) | Cron: `'55 8 1 * *'` (Runs on the 1st of every month at 08:55 UTC). |
 
 ### Secrets
 
@@ -85,7 +85,7 @@ flowchart LR
 
     subgraph Triggers
         A1[Manual: workflow_dispatch] --> B
-        A2[Scheduled: cron 55 2 1 * *] --> B
+        A2[Scheduled: cron 55 8 1 * *] --> B
     end
 
     subgraph Evaluation & Processing
