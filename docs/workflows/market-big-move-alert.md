@@ -1,8 +1,8 @@
-# Workflow documentation: Market Big Move Alert
+# Workflow documentation: market-big-move-alert
 
 **Workflow file:** [.github/workflows/market-big-move-alert.yml](../../.github/workflows/market-big-move-alert.yml)
 
-**Last reviewed date:** 2026-12-01
+**Last reviewed date:** 2027-01-01
 
 ## Intro
 
@@ -21,7 +21,7 @@ This tutorial walks a first-time user through configuring the required repositor
    - `TWELVEDATA_KEY`: Your API key from Twelve Data.
 
 2. **Inspect the Ticker List**
-   Open `.github/workflows/market-big-move-alert.yml` and review the `$Indices` array. Ensure the default tickers (AAPL, AMZN, GOOGL, MSFT, AVGO, TSLA, NOW, NVDA, MU, AMD) match the instruments you wish to monitor.
+   Open `.github/workflows/market-big-move-alert.yml` and review the `$Indices` array. Ensure the default tickers match the instruments you wish to monitor.
 
 3. **Manually Trigger the Workflow**
    - Go to the **Actions** tab in your GitHub repository.
@@ -38,7 +38,7 @@ This tutorial walks a first-time user through configuring the required repositor
 2. Locate the `$Indices` array inside the `check-moves` job step.
 3. Add a new hashtable entry following the existing schema:
    ```powershell
-   @{ Name = "NVDA"; Ticker = "NVDA"; Market = "US"; Own = $true }
+   @{ Name = "TSM"; Ticker = "TSM"; Market = "US"; Own = $false }
    ```
 4. Commit and push the changes to your default branch.
 
@@ -66,15 +66,19 @@ This tutorial walks a first-time user through configuring the required repositor
 | Name | Ticker Symbol | Market | Portfolio Ownership (`Own`) |
 |---|---|---|---|
 | AAPL | AAPL | US | `false` |
-| AMZN | AMZN | US | `false` |
-| GOOGL | GOOGL | US | `true` |
-| MSFT | MSFT | US | `true` |
+| AMD | AMD | US | `true` |
+| AMZN | AMZN | US | `true` |
+| ANT | ANT | US | `false` |
 | AVGO | AVGO | US | `true` |
-| TSLA | TSLA | US | `true` |
+| GOOGL | GOOGL | US | `true` |
+| HOOD | HOOD | US | `false` |
+| MSFT | MSFT | US | `true` |
+| MU | MU | US | `true` |
 | NOW | NOW | US | `true` |
 | NVDA | NVDA | US | `true` |
-| MU | MU | US | `true` |
-| AMD | AMD | US | `true` |
+| SNDK | SNDK | US | `true` |
+| TSLA | TSLA | US | `false` |
+| TSM | TSM | US | `false` |
 
 ### Output Fields
 | Field / Variable | Source | Description |
