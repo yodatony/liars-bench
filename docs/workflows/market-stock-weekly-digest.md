@@ -1,7 +1,7 @@
 # Workflow documentation: market-stock-weekly-digest
 **Workflow file:** [.github/workflows/market-stock-weekly-digest.yml](../../.github/workflows/market-stock-weekly-digest.yml)
 
-**Last reviewed date:** 2026-12-01
+**Last reviewed date:** 2027-01-01
 
 ## Intro
 The `market-stock-weekly-digest` workflow fetches weekly performance metrics for a customized list of global stocks across US, Swedish, and Danish markets. It computes returns across multiple timeframes (1 week, 1 month, 6 months, and 1 year) and publishes a formatted digest message directly to a Telegram channel.
@@ -109,13 +109,17 @@ schedule:
 | AVGO | `AVGO` | US | True |
 | AAPL | `AAPL` | US | False |
 | MSFT | `MSFT` | US | True |
-| AMZN | `AMZN` | US | False |
+| AMZN | `AMZN` | US | True |
 | GOOGL | `GOOGL` | US | True |
-| TSLA | `TSLA` | US | True |
+| TSLA | `TSLA` | US | False |
 | NOW | `NOW` | US | True |
 | NVDA | `NVDA` | US | True |
 | MU | `MU` | US | True |
 | AMD | `AMD` | US | True |
+| ANT | `ANT` | US | False |
+| HOOD | `HOOD` | US | False |
+| SNDK | `SNDK` | US | True |
+| TSM | `TSM` | US | False |
 
 ### Output Fields
 
