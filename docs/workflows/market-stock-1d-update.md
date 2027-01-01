@@ -1,7 +1,7 @@
 # Workflow documentation: market-stock-1d-update
 **Workflow file:** [.github/workflows/market-stock-1d-update.yml](../../.github/workflows/market-stock-1d-update.yml)
 
-**Last reviewed date:** 2026-12-01
+**Last reviewed date:** 2027-01-01
 
 ## Intro
 The `market-stock-1d-update` workflow automates the retrieval of daily stock market data for a curated list of international equities across Swedish, Danish, and US markets. It computes daily percentage changes, formats the results into a clean HTML summary, and dispatches the digest directly to a configured Telegram chat.
@@ -88,13 +88,17 @@ To automate daily executions using an external service like cron-job.org:
 | AVGO | `AVGO` | US | `true` (💼) | Twelve Data |
 | AAPL | `AAPL` | US | `false` | Twelve Data |
 | MSFT | `MSFT` | US | `true` (💼) | Twelve Data |
-| AMZN | `AMZN` | US | `false` | Twelve Data |
+| AMZN | `AMZN` | US | `true` (💼) | Twelve Data |
 | GOOGL | `GOOGL` | US | `true` (💼) | Twelve Data |
-| TSLA | `TSLA` | US | `true` (💼) | Twelve Data |
+| TSLA | `TSLA` | US | `false` | Twelve Data |
 | NOW | `NOW` | US | `true` (💼) | Twelve Data |
 | NVDA | `NVDA` | US | `true` (💼) | Twelve Data |
 | MU | `MU` | US | `true` (💼) | Twelve Data |
 | AMD | `AMD` | US | `true` (💼) | Twelve Data |
+| ANT | `ANT` | US | `false` | Twelve Data |
+| HOOD | `HOOD` | US | `false` | Twelve Data |
+| SNDK | `SNDK` | US | `true` (💼) | Twelve Data |
+| TSM | `TSM` | US | `false` | Twelve Data |
 
 ### Output Fields
 | Field / Variable | Type | Description |
