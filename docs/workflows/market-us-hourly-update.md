@@ -1,7 +1,7 @@
 # Workflow documentation: Market US Hourly Update
 **Workflow file:** [.github/workflows/market-us-hourly-update.yml](../../.github/workflows/market-us-hourly-update.yml)
 
-**Last reviewed date:** 2026-12-01
+**Last reviewed date:** 2027-01-01
 
 ## Intro
 The `market-us-hourly-update` workflow fetches real-time financial quote data for US indices and tracked stock positions using the TwelveData API. It evaluates whether the US stock market is currently open in CET time, formats the percentage changes accordingly, and pushes a structured HTML-formatted summary message directly to a Telegram chat.
@@ -94,11 +94,8 @@ Because the script runs in PowerShell (`pwsh`), you can test modifications to da
 | DJUS (ETF) | `IYY` | US | No (`$false`) |
 | S&P 500 (ETF) | `SPY` | US | No (`$false`) |
 | MSFT | `MSFT` | US | Yes (`$true`) |
-| NOW | `NOW` | US | Yes (`$true`) |
-| TSLA | `TSLA` | US | Yes (`$true`) |
 | AVGO | `AVGO` | US | Yes (`$true`) |
 | NVDA | `NVDA` | US | Yes (`$true`) |
-| GOOGL | `GOOGL` | US | Yes (`$true`) |
 | MU | `MU` | US | Yes (`$true`) |
 | AMD | `AMD` | US | Yes (`$true`) |
 
@@ -132,6 +129,7 @@ Stock market status calculation requires precise timezone awareness. The script 
 To avoid spamming outdated or stale closing prices on weekends, market holidays, or unscheduled closures, the workflow checks the candle date returned by TwelveData against the current date (`$TodayDate`). If the fetched quote date does not match today's date, the script terminates gracefully (`exit 0`), preventing redundant messages from reaching the Telegram channel.
 
 #### Workflow Architecture Flow
+
 ```mermaid
 %%{init: {'theme':'default'}}%%
 flowchart TD
